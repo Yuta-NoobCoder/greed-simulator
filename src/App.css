@@ -1,7 +1,7 @@
 .app {
-  max-width: 1080px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 32px 20px 48px;
+  padding: 40px 32px 56px;
 }
 
 header {
@@ -20,19 +20,24 @@ header p {
 
 .cards {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  margin-bottom: 24px;
+  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 32px;
 }
 
 .card {
   background-color: #ffffff;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
+}
+
+.card.compact {
+  font-size: 1rem;
+  gap: 18px;
 }
 
 .card h2 {
@@ -42,7 +47,7 @@ header p {
 
 .field-grid {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .field-grid label {
@@ -54,10 +59,10 @@ header p {
 }
 
 .field-grid input {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
   border: 1px solid #cbd2d9;
-  font-size: 1rem;
+  font-size: 1.05rem;
   background-color: #f9fafb;
 }
 
@@ -89,6 +94,12 @@ table td {
   font-size: 0.95rem;
 }
 
+.card.compact table th,
+.card.compact table td {
+  font-size: 0.9rem;
+  padding: 8px 10px;
+}
+
 .numeric {
   text-align: right;
 }
@@ -103,6 +114,10 @@ table td {
 
 .negative {
   color: #dc2626;
+}
+
+.bonus {
+  color: #2563eb;
 }
 
 .empty {
@@ -120,6 +135,13 @@ select {
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   background-color: #f8fafc;
+}
+
+.card.compact input[type='text'],
+.card.compact input[type='number'],
+.card.compact select {
+  font-size: 0.9rem;
+  padding: 6px 8px;
 }
 
 select {
@@ -159,11 +181,108 @@ button.ghost:hover {
   transform: none;
 }
 
-.wishlist-summary {
+.card-summary {
   display: flex;
   justify-content: flex-end;
   font-weight: 600;
   color: #1f2937;
+}
+
+.inline-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.inline-stats span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+}
+
+.sheet {
+  padding: 16px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  border-radius: 20px;
+  border: 1px solid #e0e7ff;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sheet-table thead {
+  background: transparent;
+}
+
+.sheet-table thead th {
+  background: transparent;
+  color: #475569;
+  font-size: 0.9rem;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dee2f8;
+}
+
+.sheet-table tbody tr {
+  background: rgba(248, 250, 252, 0.92);
+  border-radius: 16px;
+}
+
+.sheet-table tbody tr + tr {
+  border-top: 10px solid transparent;
+}
+
+.sheet-table td {
+  padding: 12px;
+}
+
+.sheet-table td.actions,
+.sheet-table th.actions {
+  width: 110px;
+  text-align: right;
+}
+
+.sheet-table input,
+.sheet-table select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid #cbd5f5;
+  background: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(148, 163, 184, 0.18);
+}
+
+.card.compact .sheet-table td {
+  padding: 10px;
+}
+
+.card.compact .sheet-table input,
+.card.compact .sheet-table select {
+  font-size: 0.96rem;
+  padding: 9px 12px;
+}
+
+.sheet-table button.ghost {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+
+.sheet-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.sheet .empty {
+  padding: 24px 0;
+  text-align: center;
+  border: none;
+  background: transparent;
 }
 
 .notice {
@@ -249,11 +368,25 @@ button.ghost:hover {
     padding: 24px 16px;
   }
 
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
   header h1 {
     font-size: 1.8rem;
   }
 
   .chart-label {
     width: 90px;
+  }
+
+  .sheet-table th.actions,
+  .sheet-table td.actions {
+    width: auto;
+  }
+
+  .sheet-table button.ghost {
+    width: 100%;
   }
 }
